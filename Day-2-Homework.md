@@ -40,3 +40,8 @@ Run FastQC
 ```
 fastqc -t 6 -o results ../raw_data/SRR6922354_1.fastq
 ```
+Copy the results to the group fastqc folder
+```
+cd results
+cp * /pickett_shared/teaching/EPP531_May2022/raw_data/Solenopsis_invicta/fastqc
+```
