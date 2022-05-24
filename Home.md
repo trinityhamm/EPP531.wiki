@@ -6,6 +6,9 @@ cd mydir
 
 `spack load bwa`
 
+here is a [link](http://bio-bwa.sourceforge.net/bwa.shtml).
+
+# Homework
+
 [[Day 2 Homework]]
 
-here is a [link](http://bio-bwa.sourceforge.net/bwa.shtml).
