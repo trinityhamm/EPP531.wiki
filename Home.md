@@ -8,7 +8,7 @@ cd mydir
 
 here is a [link](http://bio-bwa.sourceforge.net/bwa.shtml).
 
-# Homework
+## Homework
 
 [[Day 2 Homework]]
 
