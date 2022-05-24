@@ -5,3 +5,5 @@ cd mydir
 ```
 
 `spack load bwa`
+
+[[Day 2 Homework]]
