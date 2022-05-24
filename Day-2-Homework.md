@@ -1,8 +1,8 @@
 ## FastQC on Solenopsis invicta reads
 
-I was assigned read: SRR6922354_1.fastq
+I was assigned read: SRR6922354_1.fastq in `/pickett_shared/teaching/EPP531_May2022/raw_data/Solenopsis_invicta`
 
-Make homework directory in the `analyses` folder and a raw data folder within it:
+Make homework directory in the `/pickett_shared/teaching/EPP531_May2022/analyses` folder and a raw data folder within it:
 
 ```
 mkdir thamm1-hw
