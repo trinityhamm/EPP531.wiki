@@ -12,3 +12,4 @@ here is a [link](http://bio-bwa.sourceforge.net/bwa.shtml).
 
 [[Day 2 Homework]]
 
+[[Day 3 Homework]]
