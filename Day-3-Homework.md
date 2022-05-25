@@ -45,3 +45,14 @@ less SRR6922354_sorted.stats
 Total # of reads (from fastqc): 1344896
 
 Number of reads mapped (from line 5 of .stats file): 1323289
+
+### Bonus
+ Write a for loop that loops over the Solepnopsis read files and prints the name of the file, then the first line of each file. 
+```
+for file in /pickett_shared/teaching/EPP531_May2022/raw_data/Solenopsis_invicta/*.fastq
+do
+   base=$(basename $file)
+   echo $base
+   head -n 1 $file
+done
+```
