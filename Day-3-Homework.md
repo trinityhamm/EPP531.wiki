@@ -42,6 +42,6 @@ look at the stats file
 ```
 less SRR6922354_sorted.stats
 ```
-Total # of reads (from line 5 of .stats file): 1344896
+Total # of reads (from fastqc): 1344896
 
-Number of reads mapped (from fastqc): 1323289
+Number of reads mapped (from line 5 of .stats file): 1323289
