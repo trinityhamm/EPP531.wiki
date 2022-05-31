@@ -80,3 +80,72 @@ samtools faidx Solenopsis_invicta.UNIL_Sinv_3.0.dna.toplevel.fa
         -R Solenopsis_invicta.UNIL_Sinv_3.0.dna.toplevel.fa \
         -I SRR6922354_read_groups.bam \
         -O SRR6922354_Variant_raw.vcf
+```
+
+Extracting SNPs and Indels
+
+```
+/pickett_centaur/software/gatk-4.2.6.1/gatk SelectVariants \
+        -R Solenopsis_invicta.UNIL_Sinv_3.0.dna.toplevel.fa \
+        -V SRR6922354_Variant_raw.vcf \
+        -select-type SNP \
+        -O SRR6922354_SNP_raw.vcf
+
+
+/pickett_centaur/software/gatk-4.2.6.1/gatk SelectVariants \
+        -R Solenopsis_invicta.UNIL_Sinv_3.0.dna.toplevel.fa \
+        -V SRR6922354_Variant_raw.vcf \
+        -select-type INDEL \
+        -O SRR6922354_Indel_raw.vcf
+```
+
+Filtering SNPs and Indels
+
+```
+/pickett_centaur/software/gatk-4.2.6.1/gatk VariantFiltration \
+        -R Solenopsis_invicta.UNIL_Sinv_3.0.dna.toplevel.fa \
+        -V SRR6922354_SNP_raw.vcf \
+        -O SRR6922354_SNP_filtered.vcf \
+        -filter-name "QD_filter" -filter "QD < 2.0" \
+        -filter-name "FS_filter" -filter "FS > 60.0" \
+        -filter-name "MQ_filter" -filter "MQ < 40.0" \
+        -filter-name "SOR_filter" -filter "SOR > 4.0"
+
+
+/pickett_centaur/software/gatk-4.2.6.1/gatk VariantFiltration \
+        -R Solenopsis_invicta.UNIL_Sinv_3.0.dna.toplevel.fa \
+        -V SRR6922354_Indel_raw.vcf \
+        -O SRR6922354_Indel_filtered.vcf \
+        -filter-name "QD_filter" -filter "QD < 2.0" \
+        -filter-name "FS_filter" -filter "FS > 200.0" \
+        -filter-name "SOR_filter" -filter "SOR > 10.0"
+```
+
+Remove Filtered Variants
+
+```
+/pickett_centaur/software/gatk-4.2.6.1/gatk SelectVariants \
+        --exclude-filtered \
+        -V SRR6922354_SNP_filtered.vcf \
+        -O SRR6922354_BR_SNP_filtered.vcf
+
+/pickett_centaur/software/gatk-4.2.6.1/gatk SelectVariants \
+        --exclude-filtered \
+        -V SRR6922354_Indel_filtered.vcf \
+        -O SRR6922354_BR_Indel_filtered.vcf
+```
+
+Count the number of SNPs and Indels in the raw and filtered vcf files.
+```
+/pickett_centaur/software/gatk-4.2.6.1/gatk CountVariants \
+        -V SRR6922354_SNP_raw.vcf
+
+/pickett_centaur/software/gatk-4.2.6.1/gatk CountVariants \
+        -V SRR6922354_BR_SNP_filtered.vcf
+
+/pickett_centaur/software/gatk-4.2.6.1/gatk CountVariants \
+        -V SRR6922354_Indel_raw.vcf
+
+/pickett_centaur/software/gatk-4.2.6.1/gatk CountVariants \
+        -V SRR6922354_BR_Indel_filtered.vcf
+```
