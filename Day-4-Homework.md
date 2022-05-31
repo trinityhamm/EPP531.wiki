@@ -149,3 +149,9 @@ Count the number of SNPs and Indels in the raw and filtered vcf files.
 /pickett_centaur/software/gatk-4.2.6.1/gatk CountVariants \
         -V SRR6922354_BR_Indel_filtered.vcf
 ```
+
+Those commands output "Tool returned:" at the end with the number of variants within the file.
+* SNPs before filtering: 14736
+* SNPs after filtering: 11347
+* Indels before filtering: 2367
+* Indels after filtering: 2358
