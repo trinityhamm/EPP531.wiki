@@ -24,4 +24,4 @@ Open up a new terminal and copy the html files to look at them
 ```
 scp thamm1@centaur.ag.utk.edu:/pickett_shared/teaching/EPP531_May2022/analyses/thamm1-hw/6_snpeff/SRR\*.html .
 ```
-In the html output, it seems to be missing some information. My guess is that it can only determine limited information because I only inputted my one sample. I also checked out the vcf file it outputs and it says the chromosome is not found for all of them. This is not the case for the input files.
+In the html output, it seems to also be missing some information. I also checked out the vcf file it outputs and it says the chromosome is not found for all of them in the SNP and Indel files.
